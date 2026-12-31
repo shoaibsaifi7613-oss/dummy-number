@@ -95,17 +95,21 @@ public class MainActivity extends Activity {
                     root.addView(refresh);
                     refresh.setOnClickListener(v -> loadNumbers());
 
-                    for (int i = 0; i < numbers.length(); i++) {
-                        JSONObject n = numbers.getJSONObject(i);
-                        String id = n.optString("id");
-                        String country = n.optString("country");
-                        String code = n.optString("code");
-                        String number = n.optString("number","Demo Number");
+                    try {
+                        for (int i = 0; i < numbers.length(); i++) {
+                            JSONObject n = numbers.getJSONObject(i);
+                            String id = n.optString("id");
+                            String country = n.optString("country");
+                            String code = n.optString("code");
+                            String number = n.optString("number","Demo Number");
 
-                        Button item = button(country + " " + code +
-                            "\n" + number + "\nID: " + id);
-                        root.addView(item);
-                        item.setOnClickListener(v -> loadInbox(id));
+                            Button item = button(country + " " + code +
+                                "\n" + number + "\nID: " + id);
+                            root.addView(item);
+                            item.setOnClickListener(v -> loadInbox(id));
+                        }
+                    } catch (org.json.JSONException e) {
+                        root.addView(text("JSON Error: " + e.getMessage(),14));
                     }
 
                     root.addView(text(
